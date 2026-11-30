@@ -96,23 +96,28 @@ def inv (p : Perm n) : Perm n where
     rw [← (p.surjective a |>.snd), ← (p.surjective b |>.snd), h]
   surjective := by
     intro x
-    simp
-    -- use p.surjective x |>.fst
-    -- suffices p.indices.get (p.surjective (p.surjective x).fst).fst = p.indices.get x by
-    --   apply p.injective ((p.surjective (p.surjective x).fst).fst) x
-    --   assumption
-    -- rw [p.surjective (p.surjective x |>.fst) |>.snd]
-
-
-
-    sorry
+    simp only [List.Vector.get_ofFn]
+    use p.indices.get x
+    let ⟨x', h⟩ := p.surjective (p.indices.get x)
+    simp only
+    exact p.injective x' x h
 
 postfix:65 "⁻¹" => inv
 
 theorem inverse_l (p : Perm n) : p ⁻¹ ⊡ p = ι := by
-  sorry
+  ext1 i
+  simp [ι]
+  rw [List.Vector.finRange_get i]
+  simp [inv, comp]
+  let ⟨x, h⟩ := p.surjective (p.indices.get i)
+  exact p.injective _ _ h
 
 theorem inverse_r (p : Perm n) : p ⊡ p ⁻¹ = ι := by
-  sorry
+  ext1 i
+  simp [ι]
+  rw [List.Vector.finRange_get i]
+  simp [inv, comp]
+  let ⟨x, h⟩ := p.surjective i
+  grind
 
 end Problem15
